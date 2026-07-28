@@ -1,0 +1,27 @@
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Database
+*.db
+*.sqlite3
+
+# Vector database
+chroma_db/
+
+# IDE
+.vscode/
+.idea/
+
+# Frontend
+node_modules/
+dist/
