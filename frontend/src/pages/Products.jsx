@@ -1,15 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Filter,
+  GitCompareArrows,
   PackageSearch,
   RefreshCw,
   Search,
   SlidersHorizontal,
   X,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
-import ProductCard from "../components/products/ProductCard";
-import { getProducts } from "../services/productService";
+import ProductCard from "../components/products/ProductCard.jsx";
+import { useCompare } from "../context/CompareContext.jsx";
+import { getProducts } from "../services/productService.js";
 
 const initialFilters = {
   search: "",
@@ -25,6 +28,8 @@ function Products() {
 
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const { compareProducts } = useCompare();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -127,18 +132,35 @@ function Products() {
     <main className="min-h-screen bg-[#070b14] text-white">
       <header className="border-b border-white/10 bg-slate-950/60 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
-          <a href="/" className="text-2xl font-bold tracking-tight">
+          <Link to="/" className="text-2xl font-bold tracking-tight">
             Cart<span className="text-violet-400">Wise</span>
-          </a>
+          </Link>
 
           <nav className="hidden items-center gap-7 text-sm text-slate-300 md:flex">
-            <a href="/" className="transition hover:text-white">
+            <Link to="/" className="transition hover:text-white">
               Home
-            </a>
+            </Link>
 
-            <a href="/products" className="font-medium text-violet-300">
+            <Link
+              to="/products"
+              className="font-medium text-violet-300"
+            >
               Products
-            </a>
+            </Link>
+
+            <Link
+              to="/compare"
+              className="relative flex items-center gap-2 font-medium transition hover:text-white"
+            >
+              <GitCompareArrows size={17} />
+              Compare
+
+              {compareProducts.length > 0 && (
+                <span className="absolute -right-4 -top-3 flex h-5 min-w-5 items-center justify-center rounded-full bg-violet-600 px-1 text-xs font-semibold text-white">
+                  {compareProducts.length}
+                </span>
+              )}
+            </Link>
 
             <button
               type="button"
@@ -331,7 +353,9 @@ function Products() {
               className="mx-auto text-slate-600"
             />
 
-            <h2 className="mt-5 text-xl font-semibold">No products found</h2>
+            <h2 className="mt-5 text-xl font-semibold">
+              No products found
+            </h2>
 
             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
               Try another search term, increase the maximum price or clear the
@@ -356,6 +380,28 @@ function Products() {
           </div>
         )}
       </section>
+
+      {compareProducts.length > 0 && (
+        <div className="fixed bottom-5 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 items-center justify-between gap-4 rounded-2xl border border-violet-400/20 bg-slate-950/95 px-5 py-4 shadow-2xl shadow-black/50 backdrop-blur-xl">
+          <div>
+            <p className="font-semibold">
+              {compareProducts.length} of 2 products selected
+            </p>
+
+            <p className="mt-1 text-xs text-slate-400">
+              Select two products and compare their details.
+            </p>
+          </div>
+
+          <Link
+            to="/compare"
+            className="flex shrink-0 items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold transition hover:bg-violet-500"
+          >
+            <GitCompareArrows size={17} />
+            Compare now
+          </Link>
+        </div>
+      )}
     </main>
   );
 }

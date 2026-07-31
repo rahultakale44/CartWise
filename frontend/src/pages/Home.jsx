@@ -1,6 +1,13 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Bot, Search, ShieldCheck, Sparkles } from "lucide-react";
-import "./App.css";
+import {
+  ArrowRight,
+  Bot,
+  Search,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+
+import "../App.css";
 
 const features = [
   {
@@ -27,7 +34,7 @@ function Home() {
   return (
     <main className="min-h-screen overflow-hidden">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-8">
-        <a href="/" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-400 shadow-lg shadow-violet-500/20">
             <Bot size={24} />
           </div>
@@ -36,7 +43,7 @@ function Home() {
             <p className="text-xl font-bold tracking-tight">CartWise</p>
             <p className="text-xs text-slate-400">Shop smarter with AI</p>
           </div>
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
           <a href="#features" className="transition hover:text-white">
@@ -77,17 +84,17 @@ function Home() {
           </p>
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <Link
-           to="/products"
-           className="group flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-500 px-7 py-4 font-semibold shadow-xl shadow-violet-600/20 transition hover:-translate-y-0.5"
+            <Link
+              to="/products"
+              className="group flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-500 px-7 py-4 font-semibold shadow-xl shadow-violet-600/20 transition hover:-translate-y-0.5"
             >
-          Start shopping
+              Start shopping
 
-           <ArrowRight
-            size={19}
-              className="transition group-hover:translate-x-1"
-             />
-              </Link>
+              <ArrowRight
+                size={19}
+                className="transition group-hover:translate-x-1"
+              />
+            </Link>
 
             <a
               href="#features"
@@ -202,6 +209,29 @@ function Home() {
               <p className="mt-3 leading-7 text-slate-400">{description}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section
+        id="about"
+        className="border-t border-white/10 bg-white/[0.02]"
+      >
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-violet-400">
+              About CartWise
+            </p>
+
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              AI assistance for smarter product discovery
+            </h2>
+
+            <p className="mt-5 text-lg leading-8 text-slate-400">
+              CartWise combines product data, intelligent recommendations, and
+              policy-based answers to help users make confident purchase
+              decisions without manually browsing dozens of products.
+            </p>
+          </div>
         </div>
       </section>
     </main>

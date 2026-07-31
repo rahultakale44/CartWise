@@ -1,6 +1,26 @@
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
+async function handleResponse(response) {
+  if (response.ok) {
+    return response.json();
+  }
+
+  let message = "Something went wrong.";
+
+  try {
+    const errorData = await response.json();
+
+    if (errorData.detail) {
+      message = errorData.detail;
+    }
+  } catch {
+    // Use default error message when response is not JSON.
+  }
+
+  throw new Error(message);
+}
+
 export async function getProducts(filters = {}, signal) {
   const queryParams = new URLSearchParams();
 
@@ -29,21 +49,14 @@ export async function getProducts(filters = {}, signal) {
     { signal },
   );
 
-  if (!response.ok) {
-    let message = "Unable to load products.";
+  return handleResponse(response);
+}
 
-    try {
-      const errorData = await response.json();
+export async function getProductById(productId, signal) {
+  const response = await fetch(
+    `${API_BASE_URL}/api/products/${productId}`,
+    { signal },
+  );
 
-      if (errorData.detail) {
-        message = errorData.detail;
-      }
-    } catch {
-      // Keep the default message when error response is not JSON.
-    }
-
-    throw new Error(message);
-  }
-
-  return response.json();
+  return handleResponse(response);
 }
